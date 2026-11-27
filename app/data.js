@@ -120,6 +120,18 @@ export const PROVINCES = [
   { name: 'South Papua', capital: 'Merauke', island: 'Papua', pop: 0.54 },
 ];
 
+// Population by island group, 2024, summed from the province figures.
+export const ISLANDS = [
+  { name: 'Java', pop: 156.92 },
+  { name: 'Sumatra', pop: 61.64 },
+  { name: 'Sulawesi', pop: 21.02 },
+  { name: 'Kalimantan', pop: 17.62 },
+  { name: 'Nusa Tenggara', pop: 11.31 },
+  { name: 'Papua', pop: 6.34 },
+  { name: 'Bali', pop: 4.41 },
+  { name: 'Maluku', pop: 3.39 },
+];
+
 // Trade and work, 2024.
 export const TRADE = [
   { label: 'Exports', value: '$264.7bn', sub: '2024, BPS — coal, palm oil, nickel products lead' },

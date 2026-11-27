@@ -2,7 +2,7 @@
 // from the same numbers, so they work offline and print cleanly. Every
 // value shown is escaped before it reaches the page.
 
-import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, SECTORS, AGE_GROUPS, PROVINCES, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
+import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, SECTORS, AGE_GROUPS, PROVINCES, ISLANDS, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const fmt = (n, d = 1) => Number(n).toFixed(d);
@@ -16,9 +16,13 @@ export function lineChart(series, label, unit) {
   const x = (i) => padL + (i * (w - padL - padR)) / (series.length - 1);
   const y = (v) => padT + (1 - (v - lo) / (hi - lo)) * (h - padT - padB);
   const pts = series.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ');
-  const grid = [0.25, 0.5, 0.75].map((f) => {
-    const gv = lo + (hi - lo) * f, gy = y(gv);
-    return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#e5e2d6" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#5c665f">${fmt(gv, Math.abs(gv) < 10 ? 1 : 0)}</text>`;
+  // Four evenly spaced gridlines with clean labels, so the axis never
+  // shows odd values like 0.3 / 1.7 / 3.6 on a growth chart.
+  const ticks = [0, 1, 2, 3].map((k) => lo + ((hi - lo) * k) / 3);
+  const grid = ticks.map((gv) => {
+    const gy = y(gv);
+    const lab = Math.abs(gv) >= 100 ? Math.round(gv).toString() : fmt(gv, 1);
+    return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#e5e2d6" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#5c665f">${lab}</text>`;
   }).join('');
   const labels = series.filter((_, i) => i % 2 === 0).map((p, k) => `<text x="${x(series.indexOf(p))}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#5c665f">${p.year}</text>`).join('');
   const dots = series.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.value)}" r="3.5" fill="#0b6b5d" />`).join('');
@@ -51,6 +55,12 @@ export function home() {
   <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, ten years of trends, and all 38 provinces.</p>
   <p class="meta">Updated ${esc(META.updated)} · Sources: ${esc(META.sources)}</p></section>
   <div class="grid kpis">${kpiCards()}</div>
+  <h2>Three numbers that matter</h2>
+  <div class="grid cards">
+    <div class="card"><strong>56% of Indonesians live on Java</strong><p class="small" style="margin:4px 0 0">156.9 million people on 7% of the land — Java's density is 1,150 people per km², against 10 in Papua.</p></div>
+    <div class="card"><strong>Income per person is up 46% in a decade</strong><p class="small" style="margin:4px 0 0">GDP per person rose from about $3,370 in 2015 to $4,925 in 2024, while real growth averaged about 5% a year outside the pandemic.</p></div>
+    <div class="card"><strong>Poverty fell from 11.2% to 8.6%</strong><p class="small" style="margin:4px 0 0">24.06 million people were below the poverty line in September 2024 — the lowest rate on record, down from 11.2% in 2015.</p></div>
+  </div>
   <h2>Ten years of growth</h2>
   <div class="grid two">
     <section class="card"><h3>Population, 2015–2024</h3>${lineChart(POPULATION_SERIES, 'Population', 'millions of people')}</section>
@@ -59,7 +69,14 @@ export function home() {
   <h2>Where people live</h2>
   <section class="card"><p>The five largest provinces hold <strong>155 million people</strong> — more than half the country — all of them on Java except North Sumatra.</p>
   ${bars(top5, 'pop', 50.35)}
+  <h3 style="margin-top:14px">By island group, 2024</h3>
+  ${bars(ISLANDS, 'pop', 156.92)}
   <p><a href="#/regions">See all 38 provinces, searchable and sortable →</a></p></section>
+  <h2>What the economy makes</h2>
+  <div class="grid two">
+    <section class="card"><h3>Sectors, share of GDP 2024</h3>${bars(SECTORS.slice(0, 5), 'share', 23)}</section>
+    <section class="card"><h3>Age groups, share of people</h3>${bars(AGE_GROUPS, 'share', 40)}<p class="small">68.9% are of working age (15–64). The demographic dividend peaks in the 2030s.</p></section>
+  </div>
   <h2>At a glance</h2>
   <div class="grid cards">${statCards(FACTS)}</div>
   <div class="callout" style="margin-top:16px"><strong>How to use this site.</strong> Every section is a page: Population, Economy, Provinces, Education, Health. The Compare page puts two provinces side by side. Sources and methods are on the Sources page — every number carries its year.</div>`;
