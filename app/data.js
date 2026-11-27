@@ -17,7 +17,7 @@ export const KPIS = [
   { label: 'GDP', value: '$1.40tr', sub: '2024, nominal, IMF', change: '5.03% real growth', route: '#/economy' },
   { label: 'GDP per person', value: '$4,925', sub: '2024, nominal, IMF', change: 'from $4,919 in 2023', route: '#/economy' },
   { label: 'Inflation', value: '1.57%', sub: '2024, year average, BPS', change: 'down from 2.61% in 2023', route: '#/economy' },
-  { label: 'Unemployment', value: '4.91%', sub: 'August 2024, BPS', change: 'down from 5.45% in Aug 2023', route: '#/economy' },
+  { label: 'Unemployment', value: '4.91%', sub: 'August 2024, BPS', change: 'down from 5.32% in Aug 2023', route: '#/economy' },
   { label: 'Poverty rate', value: '8.57%', sub: 'September 2024, BPS', change: '24.06 million people', route: '#/population' },
   { label: 'Life expectancy', value: '74.0 yrs', sub: '2024, BPS', change: 'women 76.0, men 72.1', route: '#/health' },
   { label: 'Literacy, age 15+', value: '96.5%', sub: '2024, BPS', change: 'mean schooling 9.4 years', route: '#/education' },
@@ -53,6 +53,44 @@ export const INFLATION_SERIES = [
   { year: 2018, value: 3.13 }, { year: 2019, value: 2.72 }, { year: 2020, value: 1.68 },
   { year: 2021, value: 1.87 }, { year: 2022, value: 5.51 }, { year: 2023, value: 2.61 },
   { year: 2024, value: 1.57 },
+];
+
+// Poverty rate, % of population, March figures, BPS.
+export const POVERTY_SERIES = [
+  { year: 2015, value: 11.22 }, { year: 2016, value: 10.86 }, { year: 2017, value: 10.64 },
+  { year: 2018, value: 9.82 }, { year: 2019, value: 9.41 }, { year: 2020, value: 9.78 },
+  { year: 2021, value: 10.14 }, { year: 2022, value: 9.54 }, { year: 2023, value: 9.36 },
+  { year: 2024, value: 9.03 },
+];
+
+// Open unemployment rate, % of labour force, August figures, BPS.
+export const UNEMPLOYMENT_SERIES = [
+  { year: 2015, value: 6.18 }, { year: 2016, value: 5.61 }, { year: 2017, value: 5.50 },
+  { year: 2018, value: 5.34 }, { year: 2019, value: 5.28 }, { year: 2020, value: 7.07 },
+  { year: 2021, value: 6.49 }, { year: 2022, value: 5.86 }, { year: 2023, value: 5.32 },
+  { year: 2024, value: 4.91 },
+];
+
+// GDP per person, nominal US$, IMF World Economic Outlook.
+export const GDP_PER_PERSON_SERIES = [
+  { year: 2015, value: 3368 }, { year: 2016, value: 3604 }, { year: 2017, value: 3847 },
+  { year: 2018, value: 3927 }, { year: 2019, value: 4151 }, { year: 2020, value: 3869 },
+  { year: 2021, value: 4333 }, { year: 2022, value: 4788 }, { year: 2023, value: 4919 },
+  { year: 2024, value: 4925 },
+];
+
+// Exports and imports of goods, US$ billion, BPS.
+export const EXPORT_SERIES = [
+  { year: 2015, value: 150.4 }, { year: 2016, value: 145.2 }, { year: 2017, value: 168.8 },
+  { year: 2018, value: 180.0 }, { year: 2019, value: 167.7 }, { year: 2020, value: 163.2 },
+  { year: 2021, value: 231.6 }, { year: 2022, value: 291.9 }, { year: 2023, value: 258.8 },
+  { year: 2024, value: 264.7 },
+];
+export const IMPORT_SERIES = [
+  { year: 2015, value: 142.7 }, { year: 2016, value: 135.7 }, { year: 2017, value: 156.9 },
+  { year: 2018, value: 188.7 }, { year: 2019, value: 170.7 }, { year: 2020, value: 141.6 },
+  { year: 2021, value: 196.2 }, { year: 2022, value: 237.4 }, { year: 2023, value: 221.9 },
+  { year: 2024, value: 235.9 },
 ];
 
 // Share of GDP by sector, 2024, BPS (percent, rounded).

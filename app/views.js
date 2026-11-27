@@ -2,7 +2,7 @@
 // from the same numbers, so they work offline and print cleanly. Every
 // value shown is escaped before it reaches the page.
 
-import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, SECTORS, AGE_GROUPS, PROVINCES, ISLANDS, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
+import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, POVERTY_SERIES, UNEMPLOYMENT_SERIES, GDP_PER_PERSON_SERIES, EXPORT_SERIES, IMPORT_SERIES, SECTORS, AGE_GROUPS, PROVINCES, ISLANDS, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const fmt = (n, d = 1) => Number(n).toFixed(d);
@@ -52,7 +52,7 @@ export function home() {
   const top5 = [...PROVINCES].sort((a, b) => b.pop - a.pop).slice(0, 5);
   return `
   <section class="hero"><h1>Indonesia in numbers</h1>
-  <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, ten years of trends, and all 38 provinces.</p>
+  <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, twelve charts over ten years, and all 38 provinces.</p>
   <p class="meta">Updated ${esc(META.updated)} · Sources: ${esc(META.sources)}</p></section>
   <div class="grid kpis">${kpiCards()}</div>
   <h2>Three numbers that matter</h2>
@@ -77,6 +77,11 @@ export function home() {
     <section class="card"><h3>Sectors, share of GDP 2024</h3>${bars(SECTORS.slice(0, 5), 'share', 23)}</section>
     <section class="card"><h3>Age groups, share of people</h3>${bars(AGE_GROUPS, 'share', 40)}<p class="small">68.9% are of working age (15–64). The demographic dividend peaks in the 2030s.</p></section>
   </div>
+  <h2>More trends: poverty and jobs</h2>
+  <div class="grid two">
+    <section class="card"><h3>Poverty rate, 2015–2024</h3>${lineChart(POVERTY_SERIES, 'Poverty rate', 'percent of population, March, BPS')}<p class="small">Down from 11.22% in 2015 to 9.03% in March 2024 (8.57% in September 2024).</p></section>
+    <section class="card"><h3>Unemployment, 2015–2024</h3>${lineChart(UNEMPLOYMENT_SERIES, 'Open unemployment', 'percent of labour force, August, BPS')}<p class="small">The 2020 spike (7.07%) was the pandemic; 4.91% in August 2024 is the lowest in a decade.</p></section>
+  </div>
   <h2>At a glance</h2>
   <div class="grid cards">${statCards(FACTS)}</div>
   <div class="callout" style="margin-top:16px"><strong>How to use this site.</strong> Every section is a page: Population, Economy, Provinces, Education, Health. The Compare page puts two provinces side by side. Sources and methods are on the Sources page — every number carries its year.</div>`;
@@ -95,6 +100,8 @@ export function population() {
     { label: 'Poverty rate', value: '8.57%', sub: 'September 2024 — 24.06 million people' },
   ])}</div>
   <h2>Population, 2015–2024</h2><section class="card">${lineChart(POPULATION_SERIES, 'Population', 'millions')}</section>
+  <h2>Poverty is falling</h2><section class="card">${lineChart(POVERTY_SERIES, 'Poverty rate', 'percent of population, March, BPS')}
+  <p class="small">March figures, BPS. The pandemic pushed poverty back up in 2020–2021 (9.78%, then 10.14%); by March 2024 it was 9.03%, and 8.57% by September 2024 — the lowest on record.</p></section>
   <h2>Who Indonesians are, by age</h2><section class="card">${bars(AGE_GROUPS, 'share', 40)}
   <p class="small">68.9% of the population is of working age (15–64). The demographic dividend peaks in the 2030s.</p></section>
   <h2>Biggest provinces</h2><section class="card">${bars([...PROVINCES].sort((a, b) => b.pop - a.pop).slice(0, 8), 'pop', 50.35)}
@@ -117,6 +124,16 @@ export function economy() {
   <div class="grid two">
     <section class="card"><h3>GDP, US$ billion</h3>${lineChart(GDP_SERIES, 'GDP', 'US$ billion')}</section>
     <section class="card"><h3>Real growth, % per year</h3>${lineChart(GROWTH_SERIES, 'Real GDP growth', 'percent')}</section>
+  </div>
+  <h2>Income and trade</h2>
+  <div class="grid two">
+    <section class="card"><h3>GDP per person, US$</h3>${lineChart(GDP_PER_PERSON_SERIES, 'GDP per person', 'nominal US$, IMF')}<p class="small">Up 46% in a decade: $3,368 in 2015 to $4,925 in 2024.</p></section>
+    <section class="card"><h3>Exports, US$ billion</h3>${lineChart(EXPORT_SERIES, 'Exports of goods', 'US$ billion, BPS')}<p class="small">Exports nearly doubled from 2020 to 2022 on coal, palm oil and nickel prices, then eased to $264.7bn in 2024.</p></section>
+  </div>
+  <h2>Imports and jobs</h2>
+  <div class="grid two">
+    <section class="card"><h3>Imports, US$ billion</h3>${lineChart(IMPORT_SERIES, 'Imports of goods', 'US$ billion, BPS')}<p class="small">Trade surplus in 2024: $264.7bn exports minus $235.9bn imports = $28.8bn.</p></section>
+    <section class="card"><h3>Unemployment, % of labour force</h3>${lineChart(UNEMPLOYMENT_SERIES, 'Open unemployment', 'percent, August, BPS')}<p class="small">4.91% in August 2024 — the lowest in a decade, after the 7.07% pandemic peak in 2020.</p></section>
   </div>
   <h2>Inflation</h2><section class="card">${lineChart(INFLATION_SERIES, 'Inflation', 'percent, year average')}
   <p class="small">The 2022 spike (5.51%) followed a fuel-price rise; inflation fell back inside Bank Indonesia's 1.5–3.5% target in 2023–2024.</p></section>
