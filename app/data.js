@@ -93,6 +93,69 @@ export const IMPORT_SERIES = [
   { year: 2024, value: 235.9 },
 ];
 
+// Trade balance (exports minus imports), US$ billion, derived from BPS trade figures.
+export const TRADE_BALANCE_SERIES = [
+  { year: 2015, value: 7.7 }, { year: 2016, value: 9.5 }, { year: 2017, value: 11.9 },
+  { year: 2018, value: -8.7 }, { year: 2019, value: -3.0 }, { year: 2020, value: 21.6 },
+  { year: 2021, value: 35.4 }, { year: 2022, value: 54.5 }, { year: 2023, value: 36.9 },
+  { year: 2024, value: 28.8 },
+];
+
+// Rupiah per US dollar, annual average, Bank Indonesia.
+export const EXCHANGE_RATE_SERIES = [
+  { year: 2015, value: 13795 }, { year: 2016, value: 13436 }, { year: 2017, value: 13548 },
+  { year: 2018, value: 14481 }, { year: 2019, value: 13901 }, { year: 2020, value: 14105 },
+  { year: 2021, value: 14269 }, { year: 2022, value: 14871 }, { year: 2023, value: 15255 },
+  { year: 2024, value: 15848 },
+];
+
+// Foreign exchange reserves, US$ billion at year end, Bank Indonesia.
+export const RESERVES_SERIES = [
+  { year: 2015, value: 105.9 }, { year: 2016, value: 116.4 }, { year: 2017, value: 130.2 },
+  { year: 2018, value: 120.7 }, { year: 2019, value: 129.2 }, { year: 2020, value: 135.9 },
+  { year: 2021, value: 144.9 }, { year: 2022, value: 137.2 }, { year: 2023, value: 146.4 },
+  { year: 2024, value: 155.7 },
+];
+
+// Government debt, % of GDP, Ministry of Finance.
+export const DEBT_SERIES = [
+  { year: 2015, value: 27.5 }, { year: 2016, value: 27.9 }, { year: 2017, value: 29.4 },
+  { year: 2018, value: 29.8 }, { year: 2019, value: 30.2 }, { year: 2020, value: 37.6 },
+  { year: 2021, value: 41.0 }, { year: 2022, value: 39.7 }, { year: 2023, value: 39.2 },
+  { year: 2024, value: 39.3 },
+];
+
+// Human Development Index, BPS.
+export const HDI_SERIES = [
+  { year: 2015, value: 69.55 }, { year: 2016, value: 70.18 }, { year: 2017, value: 70.81 },
+  { year: 2018, value: 71.39 }, { year: 2019, value: 71.92 }, { year: 2020, value: 71.94 },
+  { year: 2021, value: 72.29 }, { year: 2022, value: 73.86 }, { year: 2023, value: 74.39 },
+  { year: 2024, value: 75.02 },
+];
+
+// Gini ratio (inequality, 0 = perfect equality), March figures, BPS.
+export const GINI_SERIES = [
+  { year: 2015, value: 0.408 }, { year: 2016, value: 0.394 }, { year: 2017, value: 0.391 },
+  { year: 2018, value: 0.384 }, { year: 2019, value: 0.380 }, { year: 2020, value: 0.381 },
+  { year: 2021, value: 0.379 }, { year: 2022, value: 0.381 }, { year: 2023, value: 0.379 },
+  { year: 2024, value: 0.379 },
+];
+
+// Mean years of schooling, BPS.
+export const SCHOOLING_SERIES = [
+  { year: 2015, value: 7.84 }, { year: 2016, value: 7.95 }, { year: 2017, value: 8.10 },
+  { year: 2018, value: 8.17 }, { year: 2019, value: 8.34 }, { year: 2020, value: 8.48 },
+  { year: 2021, value: 8.54 }, { year: 2022, value: 8.69 }, { year: 2023, value: 8.77 },
+  { year: 2024, value: 9.40 },
+];
+
+// Population growth, % per year, derived from BPS mid-year estimates.
+export const POP_GROWTH_SERIES = [
+  { year: 2016, value: 1.21 }, { year: 2017, value: 1.24 }, { year: 2018, value: 1.18 },
+  { year: 2019, value: 1.17 }, { year: 2020, value: 0.78 }, { year: 2021, value: 0.85 },
+  { year: 2022, value: 1.21 }, { year: 2023, value: 1.05 }, { year: 2024, value: 1.04 },
+];
+
 // Share of GDP by sector, 2024, BPS (percent, rounded).
 export const SECTORS = [
   { name: 'Manufacturing', share: 18.9 },

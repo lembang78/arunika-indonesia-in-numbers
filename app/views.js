@@ -2,7 +2,7 @@
 // from the same numbers, so they work offline and print cleanly. Every
 // value shown is escaped before it reaches the page.
 
-import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, POVERTY_SERIES, UNEMPLOYMENT_SERIES, GDP_PER_PERSON_SERIES, EXPORT_SERIES, IMPORT_SERIES, SECTORS, AGE_GROUPS, PROVINCES, ISLANDS, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
+import { META, KPIS, POPULATION_SERIES, GDP_SERIES, GROWTH_SERIES, INFLATION_SERIES, POVERTY_SERIES, UNEMPLOYMENT_SERIES, GDP_PER_PERSON_SERIES, EXPORT_SERIES, IMPORT_SERIES, TRADE_BALANCE_SERIES, EXCHANGE_RATE_SERIES, RESERVES_SERIES, DEBT_SERIES, HDI_SERIES, GINI_SERIES, SCHOOLING_SERIES, POP_GROWTH_SERIES, SECTORS, AGE_GROUPS, PROVINCES, ISLANDS, TRADE, EDUCATION, HEALTH, FACTS } from './data.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const fmt = (n, d = 1) => Number(n).toFixed(d);
@@ -19,9 +19,12 @@ export function lineChart(series, label, unit) {
   // Four evenly spaced gridlines with clean labels, so the axis never
   // shows odd values like 0.3 / 1.7 / 3.6 on a growth chart.
   const ticks = [0, 1, 2, 3].map((k) => lo + ((hi - lo) * k) / 3);
+  // Small ranges (like the Gini ratio, 0.38–0.41) need two decimals,
+  // or every label rounds to the same number.
+  const dec = (hi - lo) < 2 ? 2 : (Math.abs(hi) >= 100 ? 0 : 1);
   const grid = ticks.map((gv) => {
     const gy = y(gv);
-    const lab = Math.abs(gv) >= 100 ? Math.round(gv).toString() : fmt(gv, 1);
+    const lab = dec === 0 ? Math.round(gv).toString() : fmt(gv, dec);
     return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#e5e2d6" /><text x="${padL - 6}" y="${gy + 4}" text-anchor="end" font-size="11" fill="#5c665f">${lab}</text>`;
   }).join('');
   const labels = series.filter((_, i) => i % 2 === 0).map((p, k) => `<text x="${x(series.indexOf(p))}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#5c665f">${p.year}</text>`).join('');
@@ -52,7 +55,7 @@ export function home() {
   const top5 = [...PROVINCES].sort((a, b) => b.pop - a.pop).slice(0, 5);
   return `
   <section class="hero"><h1>Indonesia in numbers</h1>
-  <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, twelve charts over ten years, and all 38 provinces.</p>
+  <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, twenty-three charts over ten years, and all 38 provinces.</p>
   <p class="meta">Updated ${esc(META.updated)} · Sources: ${esc(META.sources)}</p></section>
   <div class="grid kpis">${kpiCards()}</div>
   <h2>Three numbers that matter</h2>
@@ -82,6 +85,11 @@ export function home() {
     <section class="card"><h3>Poverty rate, 2015–2024</h3>${lineChart(POVERTY_SERIES, 'Poverty rate', 'percent of population, March, BPS')}<p class="small">Down from 11.22% in 2015 to 9.03% in March 2024 (8.57% in September 2024).</p></section>
     <section class="card"><h3>Unemployment, 2015–2024</h3>${lineChart(UNEMPLOYMENT_SERIES, 'Open unemployment', 'percent of labour force, August, BPS')}<p class="small">The 2020 spike (7.07%) was the pandemic; 4.91% in August 2024 is the lowest in a decade.</p></section>
   </div>
+  <h2>Money and development</h2>
+  <div class="grid two">
+    <section class="card"><h3>Rupiah per US dollar, 2015–2024</h3>${lineChart(EXCHANGE_RATE_SERIES, 'Exchange rate', 'rupiah per US$, annual average, Bank Indonesia')}<p class="small">The rupiah weakened from 13,795 in 2015 to 15,848 in 2024 — which is also why dollar GDP grows slower than real GDP.</p></section>
+    <section class="card"><h3>Human Development Index, 2015–2024</h3>${lineChart(HDI_SERIES, 'Human Development Index', 'index, BPS')}<p class="small">Up from 69.55 in 2015 to 75.02 in 2024 — Indonesia crossed into the "high human development" band in 2023.</p></section>
+  </div>
   <h2>At a glance</h2>
   <div class="grid cards">${statCards(FACTS)}</div>
   <div class="callout" style="margin-top:16px"><strong>How to use this site.</strong> Every section is a page: Population, Economy, Provinces, Education, Health. The Compare page puts two provinces side by side. Sources and methods are on the Sources page — every number carries its year.</div>`;
@@ -100,6 +108,11 @@ export function population() {
     { label: 'Poverty rate', value: '8.57%', sub: 'September 2024 — 24.06 million people' },
   ])}</div>
   <h2>Population, 2015–2024</h2><section class="card">${lineChart(POPULATION_SERIES, 'Population', 'millions')}</section>
+  <h2>Growth is slowing, inequality is flat</h2>
+  <div class="grid two">
+    <section class="card"><h3>Population growth, % per year</h3>${lineChart(POP_GROWTH_SERIES, 'Population growth', 'percent per year, derived from BPS estimates')}<p class="small">Growth fell from about 1.2% a year to about 1.0% — the pandemic dip to 0.78% in 2020 has not fully reversed.</p></section>
+    <section class="card"><h3>Gini ratio, 2015–2024</h3>${lineChart(GINI_SERIES, 'Gini ratio', '0 = perfect equality, March, BPS')}<p class="small">Inequality narrowed from 0.408 in 2015 to 0.379 in 2024 and has barely moved since 2019.</p></section>
+  </div>
   <h2>Poverty is falling</h2><section class="card">${lineChart(POVERTY_SERIES, 'Poverty rate', 'percent of population, March, BPS')}
   <p class="small">March figures, BPS. The pandemic pushed poverty back up in 2020–2021 (9.78%, then 10.14%); by March 2024 it was 9.03%, and 8.57% by September 2024 — the lowest on record.</p></section>
   <h2>Who Indonesians are, by age</h2><section class="card">${bars(AGE_GROUPS, 'share', 40)}
@@ -135,6 +148,16 @@ export function economy() {
     <section class="card"><h3>Imports, US$ billion</h3>${lineChart(IMPORT_SERIES, 'Imports of goods', 'US$ billion, BPS')}<p class="small">Trade surplus in 2024: $264.7bn exports minus $235.9bn imports = $28.8bn.</p></section>
     <section class="card"><h3>Unemployment, % of labour force</h3>${lineChart(UNEMPLOYMENT_SERIES, 'Open unemployment', 'percent, August, BPS')}<p class="small">4.91% in August 2024 — the lowest in a decade, after the 7.07% pandemic peak in 2020.</p></section>
   </div>
+  <h2>Money and debt</h2>
+  <div class="grid two">
+    <section class="card"><h3>Rupiah per US dollar, 2015–2024</h3>${lineChart(EXCHANGE_RATE_SERIES, 'Exchange rate', 'rupiah per US$, annual average, Bank Indonesia')}</section>
+    <section class="card"><h3>Foreign reserves, US$ billion</h3>${lineChart(RESERVES_SERIES, 'Foreign exchange reserves', 'US$ billion at year end, Bank Indonesia')}<p class="small">$155.7bn at the end of 2024 — about six months of imports, a record high.</p></section>
+  </div>
+  <h2>Trade balance and debt</h2>
+  <div class="grid two">
+    <section class="card"><h3>Trade balance, US$ billion</h3>${lineChart(TRADE_BALANCE_SERIES, 'Trade balance', 'US$ billion, derived from BPS exports and imports')}<p class="small">Deficits in 2018–2019, then surpluses every year since 2020 — $54.5bn at the 2022 peak.</p></section>
+    <section class="card"><h3>Government debt, % of GDP</h3>${lineChart(DEBT_SERIES, 'Government debt', 'percent of GDP, Ministry of Finance')}<p class="small">Jumped from 30.2% in 2019 to 41.0% in 2021 on pandemic spending, then eased to 39.3% in 2024 — under the 60% legal cap.</p></section>
+  </div>
   <h2>Inflation</h2><section class="card">${lineChart(INFLATION_SERIES, 'Inflation', 'percent, year average')}
   <p class="small">The 2022 spike (5.51%) followed a fuel-price rise; inflation fell back inside Bank Indonesia's 1.5–3.5% target in 2023–2024.</p></section>
   <h2>What the economy makes</h2><section class="card"><p>Share of GDP by sector, 2024, BPS.</p>${bars(SECTORS, 'share', 23)}
@@ -165,7 +188,13 @@ export function regions(state) {
     <thead><tr><th>Province</th><th>Capital</th><th>Island</th><th class="num">Population (m, 2024)</th><th class="num">Share</th></tr></thead>
     <tbody>${body || '<tr><td colspan="5">No province matches that search.</td></tr>'}</tbody>
   </table></section>
-  <p class="small">Population: BPS mid-year estimates, 2024, rounded to two decimals. Java's six provinces hold 156.9 million people — 56% of Indonesia.</p>`;
+  <p class="small">Population: BPS mid-year estimates, 2024, rounded to two decimals. Java's six provinces hold 156.9 million people — 56% of Indonesia.</p>
+  <h2>Provinces by island</h2>
+  <div class="grid two">${['Java', 'Sumatra', 'Kalimantan', 'Sulawesi', 'Nusa Tenggara', 'Bali', 'Maluku', 'Papua'].map((isl) => {
+    const ps = [...PROVINCES].filter((p) => p.island === isl).sort((a, b) => b.pop - a.pop);
+    const mx = Math.max(...ps.map((p) => p.pop));
+    return `<section class="card"><h3>${esc(isl)} — ${fmt(ps.reduce((s, p) => s + p.pop, 0), 1)}m people</h3>${bars(ps, 'pop', mx)}</section>`;
+  }).join('')}</div>`;
 }
 
 export function education() {
@@ -175,6 +204,11 @@ export function education() {
   <h2>Enrolment falls with each level</h2><section class="card">${bars([
     { name: 'Primary', share: 97.9 }, { name: 'Junior high', share: 81.9 }, { name: 'Senior high', share: 64.8 }, { name: 'Tertiary (gross)', share: 32.1 },
   ], 'share', 100)}<p class="small">Net enrolment rates, 2024, BPS. Tertiary is the gross enrolment ratio.</p></section>
+  <h2>Schooling keeps rising</h2>
+  <div class="grid two">
+    <section class="card"><h3>Mean years of schooling, 2015–2024</h3>${lineChart(SCHOOLING_SERIES, 'Mean years of schooling', 'years, BPS')}<p class="small">From 7.84 years in 2015 to 9.40 in 2024 — up a year and a half in a decade.</p></section>
+    <section class="card"><h3>Human Development Index, 2015–2024</h3>${lineChart(HDI_SERIES, 'Human Development Index', 'index, BPS')}<p class="small">Education is one of the three HDI components, alongside health and income — all three rose together.</p></section>
+  </div>
   <h2>What it means</h2><section class="card"><p>Indonesia spends about 3.5% of GDP on education. The 2024 literacy rate for 15–24-year-olds is 99.7% — the remaining gap is concentrated among older Indonesians in rural areas.</p></section>`;
 }
 
@@ -208,9 +242,9 @@ export function notes() {
   return `<p class="crumb"><a href="#/">Overview</a> / Sources</p><h1>Sources &amp; methods</h1>
   <p class="lede">Every figure on this site is a published statistic, rounded for reading. Nothing is estimated by this site, and nothing is fetched from the network.</p>
   <section class="card"><h3>Sources</h3><ul>
-  <li><strong>BPS — Statistics Indonesia:</strong> population, growth, inflation, unemployment, poverty, literacy, enrolment, life expectancy, province populations, trade.</li>
+  <li><strong>BPS — Statistics Indonesia:</strong> population, growth, inflation, unemployment, poverty, literacy, enrolment, life expectancy, province populations, trade, HDI, Gini ratio, mean years of schooling.</li>
   <li><strong>IMF World Economic Outlook:</strong> GDP in US dollars and GDP per person, 2015–2024.</li>
-  <li><strong>Bank Indonesia:</strong> inflation target range and exchange-rate context.</li>
+  <li><strong>Bank Indonesia:</strong> inflation target range, exchange rate and foreign exchange reserves.</li>
   <li><strong>Ministry of Health / BPJS Kesehatan:</strong> hospitals, doctors, stunting, JKN coverage.</li>
   <li><strong>Ministry of Finance:</strong> government debt.</li></ul>
   <h3>Methods &amp; limits</h3><ul>
