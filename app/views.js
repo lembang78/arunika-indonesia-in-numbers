@@ -56,6 +56,7 @@ export function home() {
   return `
   <section class="hero"><h1>Indonesia in numbers</h1>
   <p>The world's fourth most populous country, the largest economy in Southeast Asia, and an archipelago of more than 17,500 islands — in eight headline figures, twenty-three charts over ten years, and all 38 provinces.</p>
+  <p class="meta">23 charts · 38 provinces · 8 pages · every figure downloadable as CSV · works fully offline</p>
   <p class="meta">Updated ${esc(META.updated)} · Sources: ${esc(META.sources)}</p></section>
   <div class="grid kpis">${kpiCards()}</div>
   <h2>Three numbers that matter</h2>
@@ -158,6 +159,14 @@ export function economy() {
     <section class="card"><h3>Trade balance, US$ billion</h3>${lineChart(TRADE_BALANCE_SERIES, 'Trade balance', 'US$ billion, derived from BPS exports and imports')}<p class="small">Deficits in 2018–2019, then surpluses every year since 2020 — $54.5bn at the 2022 peak.</p></section>
     <section class="card"><h3>Government debt, % of GDP</h3>${lineChart(DEBT_SERIES, 'Government debt', 'percent of GDP, Ministry of Finance')}<p class="small">Jumped from 30.2% in 2019 to 41.0% in 2021 on pandemic spending, then eased to 39.3% in 2024 — under the 60% legal cap.</p></section>
   </div>
+  <h2>The numbers behind the charts</h2>
+  <section class="card"><p>Every value on this page, year by year. Download the full dataset as CSV from the <a href="#/notes">Sources page</a>.</p>
+  <table><thead><tr><th>Year</th><th class="num">Population (m)</th><th class="num">GDP ($bn)</th><th class="num">Growth (%)</th><th class="num">Inflation (%)</th><th class="num">Poverty (%)</th><th class="num">Unemployment (%)</th></tr></thead><tbody>
+  ${[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map((y) => {
+    const at = (s) => { const p = s.find((r) => r.year === y); return p ? p.value : ''; };
+    return `<tr><td>${y}</td><td class="num">${at(POPULATION_SERIES)}</td><td class="num">${at(GDP_SERIES)}</td><td class="num">${at(GROWTH_SERIES)}</td><td class="num">${at(INFLATION_SERIES)}</td><td class="num">${at(POVERTY_SERIES)}</td><td class="num">${at(UNEMPLOYMENT_SERIES)}</td></tr>`;
+  }).join('')}
+  </tbody></table></section>
   <h2>Inflation</h2><section class="card">${lineChart(INFLATION_SERIES, 'Inflation', 'percent, year average')}
   <p class="small">The 2022 spike (5.51%) followed a fuel-price rise; inflation fell back inside Bank Indonesia's 1.5–3.5% target in 2023–2024.</p></section>
   <h2>What the economy makes</h2><section class="card"><p>Share of GDP by sector, 2024, BPS.</p>${bars(SECTORS, 'share', 23)}
@@ -241,6 +250,8 @@ export function compare(state) {
 export function notes() {
   return `<p class="crumb"><a href="#/">Overview</a> / Sources</p><h1>Sources &amp; methods</h1>
   <p class="lede">Every figure on this site is a published statistic, rounded for reading. Nothing is estimated by this site, and nothing is fetched from the network.</p>
+  <section class="card"><p><button id="dl-csv" class="ghost" type="button" style="font-size:16px;padding:10px 18px">Download all data as CSV</button></p>
+  <p class="small">One file with all 17 yearly series (2015–2024) and all 38 provinces — the same numbers the charts draw, so the download always matches the site.</p></section>
   <section class="card"><h3>Sources</h3><ul>
   <li><strong>BPS — Statistics Indonesia:</strong> population, growth, inflation, unemployment, poverty, literacy, enrolment, life expectancy, province populations, trade, HDI, Gini ratio, mean years of schooling.</li>
   <li><strong>IMF World Economic Outlook:</strong> GDP in US dollars and GDP per person, 2015–2024.</li>
